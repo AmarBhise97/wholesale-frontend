@@ -1,0 +1,285 @@
+
+.create-bill-page {
+  width: 100%;
+}
+
+.bill-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  color: #991B1B;
+}
+
+.bill-page-header h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.bill-page-header p {
+  color: #806565;
+}
+
+.bill-form-card,
+.bill-table-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(80, 30, 30, 0.07);
+}
+
+.bill-form-card h3,
+.bill-table-card h3 {
+  color: #7F1D1D;
+  margin-bottom: 17px;
+}
+
+.bill-form-card select,
+.add-product-row input,
+.add-product-row select {
+  padding: 12px;
+  border: 1px solid #E7C9A9;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.bill-form-card > select {
+  width: 100%;
+}
+
+.add-product-heading {
+  margin-top: 25px;
+}
+
+.add-product-row {
+  display: flex;
+  gap: 12px;
+}
+
+.add-product-row select {
+  flex: 2;
+  min-width: 0;
+}
+
+.add-product-row input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.add-product-row button,
+.generate-bill-btn {
+  background: #991B1B;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-product-row button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bill-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bill-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.bill-table-card th {
+  background: #FFF3CD;
+  color: #7F1D1D;
+  text-align: left;
+}
+
+.bill-table-card th,
+.bill-table-card td {
+  padding: 14px;
+  border-bottom: 1px solid #F1E4D5;
+}
+
+.bill-table-card td input {
+  width: 85px;
+  padding: 8px;
+  border: 1px solid #E7C9A9;
+  border-radius: 5px;
+}
+
+.empty-bill {
+  text-align: center;
+  color: #806565;
+}
+
+.remove-item-btn {
+  border: none;
+  background: #FEE2E2;
+  color: #991B1B;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Bottom Section: Final Amount Left, Payment Right */
+
+.bottom-bill-section {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+  margin-top: 25px;
+}
+
+/* Final Amount - Left Side */
+
+.bill-summary {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  margin: 0;
+  padding: 20px;
+  background: #FFF8E7;
+  border: 1px solid #E7C9A9;
+  border-radius: 10px;
+  line-height: 2.2;
+  color: #5B3333;
+}
+
+.bill-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bill-summary h2 {
+  color: #991B1B;
+  border-top: 1px solid #E7C9A9;
+  padding-top: 12px;
+  margin-top: 10px;
+  font-size: 21px;
+}
+
+/* Payment Details - Right Side */
+
+.payment-section {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  padding: 20px;
+  margin: 0;
+  background: white;
+  border: 1px solid #F1E4D5;
+  border-radius: 10px;
+}
+
+.payment-section h3 {
+  color: #7F1D1D;
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+.payment-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.payment-fields > div {
+  min-width: 0;
+}
+
+.payment-fields label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5B3333;
+}
+
+.payment-fields input,
+.payment-fields select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E7C9A9;
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+  outline: none;
+}
+
+.payment-fields input:focus,
+.payment-fields select:focus {
+  border-color: #991B1B;
+}
+
+.payment-fields > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.payment-note {
+  margin-top: 12px;
+  color: #806565;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.generate-bill-btn {
+  display: block;
+  margin: 22px 0 0 auto;
+  min-width: 180px;
+}
+
+.generate-bill-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .bottom-bill-section {
+    grid-template-columns: 1fr;
+  }
+
+  .bill-summary {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .payment-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .add-product-row {
+    flex-direction: column;
+  }
+
+  .bill-page-header h1 {
+    font-size: 23px;
+  }
+
+  .payment-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-fields > div:last-child {
+    grid-column: 1;
+  }
+
+  .bill-form-card,
+  .bill-table-card {
+    padding: 16px;
+  }
+}

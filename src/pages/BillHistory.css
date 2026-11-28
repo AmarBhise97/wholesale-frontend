@@ -1,0 +1,522 @@
+
+.history-page {
+  width: 100%;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  color: #991B1B;
+}
+
+.history-header h1 {
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.history-header p {
+  color: #806565;
+}
+
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.history-stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border-left: 5px solid #FACC15;
+  box-shadow: 0 3px 12px rgba(80, 30, 30, 0.07);
+}
+
+.history-stat-card span {
+  color: #806565;
+  font-size: 14px;
+}
+
+.history-stat-card h2 {
+  color: #991B1B;
+  font-size: 25px;
+  margin-top: 10px;
+}
+
+.history-search-card,
+.history-table-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(80, 30, 30, 0.07);
+}
+
+.search-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.history-search-card h3,
+.history-table-card h3 {
+  color: #7F1D1D;
+}
+
+.history-search-row {
+  display: flex;
+  gap: 12px;
+}
+
+.history-search-row select,
+.history-search-row input {
+  padding: 12px;
+  border: 1px solid #E7C9A9;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.history-search-row select {
+  width: 190px;
+}
+
+.history-search-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-search-row button,
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #991B1B;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: #FFF3CD;
+  color: #7F1D1D;
+}
+
+.history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.history-table-card table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+}
+
+.history-table-card th {
+  background: #FFF3CD;
+  color: #7F1D1D;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.history-table-card th,
+.history-table-card td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #F1E4D5;
+  font-size: 14px;
+}
+
+.bill-number {
+  color: #991B1B;
+  font-weight: 600;
+}
+
+.final-amount {
+  color: #991B1B;
+  font-weight: 700;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 25px !important;
+  color: #806565;
+}
+
+.payment-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.payment-status.paid {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.payment-status.partial {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.payment-status.pending {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-actions button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.view-btn {
+  background: #FFF3CD;
+  color: #92400E;
+}
+
+.pay-btn {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.download-btn {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.history-actions button:hover {
+  filter: brightness(0.95);
+}
+
+/* Common modal background */
+
+.bill-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(35, 15, 15, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+/* View Bill Modal */
+
+.bill-detail-modal {
+  width: 650px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #F1E4D5;
+}
+
+.modal-header h2 {
+  color: #991B1B;
+  font-size: 22px;
+}
+
+.modal-header p {
+  color: #806565;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.close-modal {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #FEE2E2;
+  color: #991B1B;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bill-customer-details {
+  background: #FFF8E7;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.bill-detail-modal h3 {
+  color: #7F1D1D;
+  margin-bottom: 12px;
+}
+
+.modal-table-wrapper {
+  overflow-x: auto;
+}
+
+.modal-table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 420px;
+}
+
+.modal-table-wrapper th {
+  background: #FFF3CD;
+  color: #7F1D1D;
+  text-align: left;
+}
+
+.modal-table-wrapper th,
+.modal-table-wrapper td {
+  padding: 12px;
+  border-bottom: 1px solid #F1E4D5;
+}
+
+.modal-bill-summary {
+  margin: 20px 0;
+  padding: 15px;
+  background: #FFF8E7;
+  border-radius: 8px;
+  line-height: 2;
+}
+
+.modal-bill-summary h3 {
+  color: #991B1B;
+  border-top: 1px solid #E7C9A9;
+  padding-top: 10px;
+}
+
+.modal-download-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #991B1B;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Update Payment Modal */
+
+.payment-modal {
+  width: 480px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  animation: paymentModalOpen 0.2s ease-out;
+}
+
+@keyframes paymentModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payment-modal-details {
+  background: #FFF8E7;
+  border: 1px solid #F1E4D5;
+  padding: 16px;
+  border-radius: 9px;
+  margin-bottom: 22px;
+}
+
+.payment-modal-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #684343;
+  font-size: 14px;
+}
+
+.payment-modal-details p:last-child {
+  margin-bottom: 0;
+}
+
+.payment-modal-details strong {
+  color: #991B1B;
+  text-align: right;
+}
+
+.payment-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-modal-form label {
+  color: #5B3333;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.payment-modal-form select,
+.payment-modal-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #E7C9A9;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  color: #3F1D1D;
+}
+
+.payment-modal-form select:focus,
+.payment-modal-form input:focus {
+  border-color: #991B1B;
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.1);
+}
+
+.payment-remaining-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFF3CD;
+  border: 1px solid #F5D98B;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.payment-remaining-box span {
+  color: #7F1D1D;
+  font-weight: 600;
+}
+
+.payment-remaining-box strong {
+  color: #991B1B;
+  font-size: 20px;
+}
+
+.payment-modal-note {
+  color: #806565;
+  font-size: 12px;
+  line-height: 1.6;
+  background: #FFF8E7;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 5px;
+}
+
+.payment-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #F1E4D5;
+}
+
+.cancel-payment-btn,
+.save-payment-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-payment-btn {
+  background: #F3F4F6;
+  color: #5B3333;
+}
+
+.save-payment-btn {
+  background: #991B1B;
+  color: white;
+}
+
+.cancel-payment-btn:disabled,
+.save-payment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+  .history-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .history-search-row {
+    flex-direction: column;
+  }
+
+  .history-search-row select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .history-header h1 {
+    font-size: 23px;
+  }
+
+  .history-search-card,
+  .history-table-card {
+    padding: 15px;
+  }
+
+  .payment-modal,
+  .bill-detail-modal {
+    padding: 18px;
+  }
+
+  .payment-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .payment-modal-actions button {
+    width: 100%;
+  }
+}
