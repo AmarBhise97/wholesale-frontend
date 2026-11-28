@@ -1,6 +1,11 @@
 
+/* ==============================
+   CREATE BILL PAGE
+================================ */
+
 .create-bill-page {
   width: 100%;
+  min-width: 0;
 }
 
 .bill-page-header {
@@ -9,6 +14,7 @@
   align-items: center;
   margin-bottom: 25px;
   color: #991B1B;
+  gap: 15px;
 }
 
 .bill-page-header h1 {
@@ -18,10 +24,17 @@
 
 .bill-page-header p {
   color: #806565;
+  font-size: 14px;
 }
+
+/* ==============================
+   BILL FORM AND TABLE CARDS
+================================ */
 
 .bill-form-card,
 .bill-table-card {
+  width: 100%;
+  min-width: 0;
   background: white;
   padding: 24px;
   border-radius: 12px;
@@ -33,6 +46,7 @@
 .bill-table-card h3 {
   color: #7F1D1D;
   margin-bottom: 17px;
+  font-size: 18px;
 }
 
 .bill-form-card select,
@@ -43,11 +57,17 @@
   border-radius: 7px;
   font-size: 14px;
   outline: none;
+  background: white;
+  color: #3F1D1D;
 }
 
 .bill-form-card > select {
   width: 100%;
 }
+
+/* ==============================
+   ADD PRODUCT ROW
+================================ */
 
 .add-product-heading {
   margin-top: 25px;
@@ -56,6 +76,7 @@
 .add-product-row {
   display: flex;
   gap: 12px;
+  width: 100%;
 }
 
 .add-product-row select {
@@ -82,12 +103,24 @@
 .add-product-row button {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
+  white-space: nowrap;
 }
+
+.add-product-row button:hover,
+.generate-bill-btn:hover {
+  background: #7F1D1D;
+}
+
+/* ==============================
+   BILL ITEMS TABLE
+================================ */
 
 .bill-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .bill-table-card table {
@@ -100,12 +133,18 @@
   background: #FFF3CD;
   color: #7F1D1D;
   text-align: left;
+  white-space: nowrap;
 }
 
 .bill-table-card th,
 .bill-table-card td {
   padding: 14px;
   border-bottom: 1px solid #F1E4D5;
+  font-size: 14px;
+}
+
+.bill-table-card td {
+  color: #59443A;
 }
 
 .bill-table-card td input {
@@ -129,7 +168,9 @@
   cursor: pointer;
 }
 
-/* Bottom Section: Final Amount Left, Payment Right */
+/* ==============================
+   BOTTOM BILL SECTION
+================================ */
 
 .bottom-bill-section {
   display: grid;
@@ -139,7 +180,7 @@
   margin-top: 25px;
 }
 
-/* Final Amount - Left Side */
+/* BILL SUMMARY - LEFT */
 
 .bill-summary {
   grid-column: 1;
@@ -168,12 +209,13 @@
   font-size: 21px;
 }
 
-/* Payment Details - Right Side */
+/* PAYMENT SECTION - RIGHT */
 
 .payment-section {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
+  min-width: 0;
   padding: 20px;
   margin: 0;
   background: white;
@@ -232,6 +274,8 @@
   line-height: 1.5;
 }
 
+/* GENERATE BILL BUTTON */
+
 .generate-bill-btn {
   display: block;
   margin: 22px 0 0 auto;
@@ -243,11 +287,14 @@
   cursor: not-allowed;
 }
 
-/* Responsive */
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
 
 @media (max-width: 850px) {
   .bottom-bill-section {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .bill-summary {
@@ -261,25 +308,136 @@
   }
 }
 
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
 @media (max-width: 700px) {
-  .add-product-row {
+  .bill-page-header {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
   }
 
   .bill-page-header h1 {
     font-size: 23px;
   }
 
+  .bill-page-header p {
+    font-size: 13px;
+  }
+
+  .bill-form-card,
+  .bill-table-card {
+    padding: 15px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+  }
+
+  .bill-form-card h3,
+  .bill-table-card h3 {
+    font-size: 16px;
+  }
+
+  .add-product-heading {
+    margin-top: 20px;
+  }
+
+  .add-product-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .add-product-row select,
+  .add-product-row input {
+    width: 100%;
+    min-width: 0;
+    flex: auto;
+  }
+
+  .add-product-row button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .bill-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .bill-table-card table {
+    min-width: 650px;
+  }
+
+  .bill-table-card th,
+  .bill-table-card td {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .bottom-bill-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 18px;
+  }
+
+  .bill-summary {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 16px;
+  }
+
+  .payment-section {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 16px;
+  }
+
   .payment-fields {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .payment-fields > div:last-child {
     grid-column: 1;
   }
 
+  .generate-bill-btn {
+    width: 100%;
+    min-width: 0;
+    margin: 18px 0 0;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .bill-page-header h1 {
+    font-size: 20px;
+  }
+
   .bill-form-card,
   .bill-table-card {
-    padding: 16px;
+    padding: 12px;
+  }
+
+  .bill-summary {
+    padding: 13px;
+    font-size: 13px;
+  }
+
+  .bill-summary h2 {
+    font-size: 19px;
+  }
+
+  .payment-section h3 {
+    font-size: 17px;
+  }
+
+  .payment-fields input,
+  .payment-fields select {
+    font-size: 13px;
   }
 }

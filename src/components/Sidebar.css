@@ -1,4 +1,5 @@
 
+/* Sidebar Desktop */
 .sidebar {
   width: 250px;
   min-height: 100vh;
@@ -23,6 +24,7 @@
   padding: 10px;
   border-radius: 10px;
   display: flex;
+  flex-shrink: 0;
 }
 
 .sidebar-brand h2 {
@@ -60,6 +62,7 @@
   text-decoration: none;
   font-size: 14px;
   transition: 0.2s;
+  white-space: nowrap;
 }
 
 .sidebar-menu a:hover,
@@ -77,4 +80,80 @@
   padding: 20px 8px 0;
   font-size: 12px;
   color: #FDE68A;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    padding: 8px 10px;
+    flex: 0 0 auto;
+  }
+
+  .sidebar-brand {
+    padding: 4px 5px 8px;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 17px;
+  }
+
+  .menu-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0 8px;
+    scrollbar-width: thin;
+  }
+
+  .sidebar-menu a {
+    flex: 0 0 auto;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 7px 9px;
+  }
+
+  .sidebar-brand {
+    gap: 9px;
+    padding-bottom: 7px;
+  }
+
+  .brand-icon {
+    padding: 7px;
+  }
+
+  .sidebar-brand h2 {
+    font-size: 16px;
+  }
+
+  .sidebar-brand span {
+    font-size: 11px;
+  }
+
+  .sidebar-menu {
+    gap: 5px;
+  }
+
+  .sidebar-menu a {
+    padding: 8px 9px;
+    font-size: 11px;
+    gap: 6px;
+  }
 }

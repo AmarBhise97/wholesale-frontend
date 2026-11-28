@@ -13,6 +13,36 @@
 }
 
 .page-content {
-  padding: 30px;
   width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .page-content {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .main-section {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .page-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-content {
+    padding: 12px;
+  }
 }

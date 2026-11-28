@@ -1,7 +1,16 @@
 
+/* ==============================
+   CUSTOMERS PAGE
+================================ */
+
 .customers-page {
   width: 100%;
+  min-width: 0;
 }
+
+/* ==============================
+   PAGE HEADING
+================================ */
 
 .customers-heading {
   display: flex;
@@ -22,6 +31,10 @@
   font-size: 14px;
 }
 
+/* ==============================
+   ADD CUSTOMER BUTTON
+================================ */
+
 .add-customer-btn,
 .save-customer-btn {
   display: flex;
@@ -41,6 +54,10 @@
 .save-customer-btn:hover {
   background: #7F1D1D;
 }
+
+/* ==============================
+   CUSTOMER SUMMARY
+================================ */
 
 .customer-summary {
   display: flex;
@@ -63,6 +80,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .customer-summary p {
@@ -76,12 +94,22 @@
   font-size: 23px;
 }
 
+/* ==============================
+   CUSTOMER TABLE CARD
+================================ */
+
 .customers-table-card {
+  width: 100%;
+  min-width: 0;
   background: white;
   border: 1px solid #FDE68A;
   border-radius: 12px;
   padding: 22px;
 }
+
+/* ==============================
+   CUSTOMER SEARCH
+================================ */
 
 .customer-search {
   display: flex;
@@ -92,22 +120,30 @@
   border-radius: 8px;
   padding: 0 13px;
   max-width: 380px;
+  width: 100%;
   margin-bottom: 22px;
   color: #991B1B;
 }
 
 .customer-search input {
   width: 100%;
+  min-width: 0;
   padding: 12px 0;
   border: none;
   outline: none;
   background: transparent;
   color: #3F1D1D;
+  font-size: 14px;
 }
+
+/* ==============================
+   CUSTOMER TABLE
+================================ */
 
 .customer-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .customer-table {
@@ -144,8 +180,13 @@
   color: #7F1D1D !important;
 }
 
+/* ==============================
+   CUSTOMER ACTIONS
+================================ */
+
 .customer-actions {
   display: flex;
+  align-items: center;
   gap: 9px;
 }
 
@@ -164,6 +205,7 @@
   width: 34px;
   height: 34px;
   border-radius: 7px;
+  flex-shrink: 0;
 }
 
 .edit-btn {
@@ -175,6 +217,10 @@
   background: #FEE2E2;
   color: #B91C1C;
 }
+
+/* ==============================
+   CUSTOMER MODAL
+================================ */
 
 .customer-modal-overlay {
   position: fixed;
@@ -193,7 +239,7 @@
   background: white;
   border-radius: 14px;
   padding: 25px;
-  box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
   max-height: 90vh;
   overflow-y: auto;
 }
@@ -202,6 +248,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 12px;
   margin-bottom: 23px;
 }
 
@@ -220,7 +267,12 @@
   color: #991B1B;
   border-radius: 7px;
   padding: 7px;
+  flex-shrink: 0;
 }
+
+/* ==============================
+   CUSTOMER FORM
+================================ */
 
 .customer-modal form {
   display: flex;
@@ -243,6 +295,11 @@
   border-radius: 7px;
   outline: none;
   font-size: 14px;
+  color: #3F1D1D;
+  background: white;
+}
+
+.customer-modal textarea {
   resize: vertical;
 }
 
@@ -250,6 +307,10 @@
 .customer-modal textarea:focus {
   border-color: #B91C1C;
 }
+
+/* ==============================
+   MODAL ACTIONS
+================================ */
 
 .modal-actions {
   display: flex;
@@ -282,17 +343,139 @@
   font-size: 13px;
 }
 
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .customers-heading h1 {
+    font-size: 24px;
+  }
+
+  .customers-table-card {
+    padding: 16px;
+  }
+
+  .customer-table {
+    min-width: 650px;
+  }
+
+  .customer-modal {
+    max-width: 450px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
 @media (max-width: 600px) {
   .customers-heading {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .customers-heading h1 {
+    font-size: 22px;
+  }
+
+  .customers-heading p {
+    font-size: 13px;
+  }
+
+  .add-customer-btn {
+    width: 100%;
+    padding: 12px;
   }
 
   .customer-summary {
     width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
   }
 
   .customers-table-card {
     padding: 12px;
+    border-radius: 10px;
+  }
+
+  .customer-search {
+    max-width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .customer-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .customer-table {
+    min-width: 650px;
+  }
+
+  .customer-table th,
+  .customer-table td {
+    padding: 11px;
+    font-size: 12px;
+  }
+
+  .customer-modal-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .customer-modal {
+    max-width: 100%;
+    padding: 18px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-heading h2 {
+    font-size: 19px;
+  }
+
+  .customer-modal input,
+  .customer-modal textarea {
+    padding: 11px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .cancel-btn,
+  .save-customer-btn {
+    flex: 1;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .customers-heading h1 {
+    font-size: 20px;
+  }
+
+  .customer-summary {
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .customer-summary-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .customer-summary h2 {
+    font-size: 20px;
+  }
+
+  .customer-modal {
+    padding: 15px;
   }
 }
