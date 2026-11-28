@@ -1,16 +1,142 @@
-# React + Vite
+# Wholesale Billing Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web-based billing management application built to simplify wholesale shop billing operations. The system allows a shopkeeper to manage customers, products, create bills, calculate discounts, track payment status, and view billing history.
 
-Currently, two official plugins are available:
+## 🚀 Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The Wholesale Billing Management System is a full-stack application with a React.js frontend and a Spring Boot backend. It provides a simple and user-friendly interface for managing daily wholesale billing activities.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Dashboard** – View total bills, billing amount, customer count, and recent bills.
+- **Customer Management** – Add, view, search, update, and delete customer details.
+- **Product Management** – Add, view, search, update, and delete products.
+- **Create Bill** – Select a customer and add multiple products to a single bill.
+- **Automatic Calculations** – Calculate item totals, subtotal, 10% discount, and final amount.
+- **Payment Management** – Select Cash, UPI, or Credit payment options and track paid, partial, and pending amounts.
+- **Bill History** – Search bills by bill number or customer name.
+- **Edit Bills** – Add or remove products and update product quantities in existing bills.
+- **Invoice** – Generate and download PDF invoices.
+- **Automatic Timestamp** – Save the bill creation date and time.
 
-## Expanding the Oxlint configuration
+## 🛠️ Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Development server and build tool |
+| JavaScript | Application logic |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive layout |
+| React Router DOM | Page navigation |
+| Lucide React | Icons |
+| Recharts | Dashboard charts |
+| Spring Boot | Backend REST APIs |
+| MySQL | Database |
+
+## 📁 Project Structure
+
+```text
+wholesale-frontend/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── Sidebar.jsx
+│   │   └── Sidebar.css
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── Dashboard.css
+│   │   ├── Customers.jsx
+│   │   ├── Customers.css
+│   │   ├── Products.jsx
+│   │   ├── Products.css
+│   │   ├── CreateBill.jsx
+│   │   ├── CreateBill.css
+│   │   ├── BillHistory.jsx
+│   │   └── BillHistory.css
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd wholesale-frontend
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+### 5. Open in browser
+
+```text
+http://localhost:5173
+```
+
+## 🔗 Backend Integration
+
+The frontend communicates with the Spring Boot backend through REST APIs.
+
+**Backend base URL:**
+
+```text
+http://localhost:8081
+```
+
+**Main API endpoints:**
+
+| Module | API Endpoint |
+|---|---|
+| Customers | `/api/customers` |
+| Products | `/api/products` |
+| Bills | `/api/bills` |
+| Bill History | `/api/bills/history` |
+
+Make sure the Spring Boot backend and MySQL database are running before testing the complete application.
+
+## 🎨 User Interface
+
+The application uses a red, yellow, and cream color theme to provide a clean and simple billing experience.
+
+## 🎯 Project Objective
+
+The main objective of this project is to reduce manual billing work, minimize calculation errors, and make wholesale shop billing operations easier and more organized.
+
+## 👨‍💻 Developer
+
+**Amar Bhise**
+
+- GitHub: https://github.com/AmarBhise97
+- LinkedIn: https://www.linkedin.com/in/amar-bhise-4355822ab
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
